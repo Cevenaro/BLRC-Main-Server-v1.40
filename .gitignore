@@ -1,0 +1,27 @@
+# Local configuration and runtime data (never commit)
+config.toml
+config.toml.bak
+.env
+data/
+logs/
+backups/
+
+# Keys and certificates
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Databases & archives
+*.db
+*.sqlite*
+*.7z
+*.zip
+*.tar
+*.tgz

@@ -1,0 +1,3 @@
+ALTER TABLE inventory
+  ADD COLUMN activated    TINYINT(1) NOT NULL DEFAULT 1,
+  ADD COLUMN activated_at DATETIME   NULL;

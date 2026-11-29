@@ -1,0 +1,5 @@
+# Tested with Python 3.13: aiomysql 0.3.2, PyMySQL 1.1.3, cryptography 50.0.2, websockets 17.4.
+aiomysql>=0.2,<1
+pymysql>=1.1,<1.2  # 1.2 changed escape_bytes_prefixed, which aiomysql calls for BLOB parameters
+cryptography>=42,<51  # MySQL 8 caching_sha2_password auth
+websockets>=14,<18  # node API (asyncio server API)

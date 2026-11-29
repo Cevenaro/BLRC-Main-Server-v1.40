@@ -1,0 +1,17 @@
+[Unit]
+Description=Blacklight: Retribution 1.40 main server
+After=network-online.target mysql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=blr
+Group=blr
+WorkingDirectory=/opt/blr-main
+ExecStart=/opt/blr-main/.venv/bin/python -u /opt/blr-main/main.py /opt/blr-main/config.toml
+Restart=on-failure
+RestartSec=5
+StandardInput=null
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,55 @@
+# BLRC Main Server v1.40 — Configuration
+# Copy to config.toml before starting `python main.py`.
+# Out of the box, database.backend = "json" requires zero database setup and seeds data/store.json automatically.
+
+[server]
+bind_address = "0.0.0.0"
+auto_register = true             # Create an account automatically the first time an unknown login name signs in
+required_client_version = "v1.40"
+log_messages = true
+log_dir = "logs"
+grant_all_items = true           # true: every account owns the full catalog; false: only Default starter items
+region_name = "US"               # Region label shown in friends' presence
+starting_gp = 1000000
+starting_zp = 1000000
+starting_experience = 6615302    # Rank 50 (lifts rank locks)
+server_accounts = ["gameserver"] # Accounts allowed to read other players' profiles in main-login mode
+allow_server_messages = false
+session_ip_check = true          # Item/Super/Social logins must match the Auth connection IP
+idle_timeout = 600
+login_timeout = 120
+max_connections = 256
+login_attempts = 10
+login_window = 60
+
+[ports]
+auth = { enabled = true, port = 9000 }   # TCP + UDP
+item = { enabled = true, port = 9001 }
+super = { enabled = true, port = 9002 }
+social = { enabled = true, port = 9003 }
+node = { enabled = true, port = 9010 }   # WebSocket API for BLRC Community Node (ws://127.0.0.1:9010/node)
+
+[nodes]
+heartbeat_timeout = 30           # Seconds without a node heartbeat before its servers leave the browser list
+require_session = true           # Refuse join tickets for players without an active Auth session
+tls_cert = ""                    # PEM files for wss://; plain ws:// when empty
+tls_key = ""
+bind_address = "127.0.0.1"       # Node API listen address ("127.0.0.1" local only; set "0.0.0.0" to accept remote nodes)
+require_wireguard = false
+auto_approve_onboarding = false  # false: nodes wait for `approve <code>`; true: approve /node/join automatically
+onboarding_ttl = 172800          # Seconds a pending onboarding request stays valid (172800 = 48 hours / 2 days)
+
+[rewards]
+min_seconds = 60
+max_match_seconds = 14400
+max_reports_per_hour = 120
+
+[database]
+backend = "json"                 # "json" (zero-setup file store) or "mysql" (MySQL 8.0+)
+json_path = "data/store.json"
+host = "127.0.0.1"
+port = 3306
+name = "BLR"
+user = "blr"
+password = ""                    # Or set environment variable BLR_DB_PASSWORD
+pool_size = 5
